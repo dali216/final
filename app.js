@@ -182,7 +182,7 @@ const state = {
   tab: "home", workspace: "home",
   peopleFilter: "all", cpFilter: "all",
   showQrPersonId: null, currentPersonId: null, cpDraft: null,
-  scanner: null, scanning: false, scanBusy: false, lastScan: { value: "", at: 0 },
+  scanner: null, scanning: false, scanBusy: false, deliveryInProgress: false, lastScan: { value: "", at: 0 },
   geoCtx: null, geoSeq: 0,
   timers: { auto: null, retry: null, scan: null }, authBusy: false,
   remoteCheckpointsAvailable: false, remoteDonationsAvailable: false,
@@ -1351,8 +1351,10 @@ function setGeoBusy(busy) {
 }
 
 async function beginDelivery() {
+  if (state.deliveryInProgress) return;
   const p = state.people.find((x) => x.id === state.currentPersonId);
   if (!p) return;
+  state.deliveryInProgress = true;
   $("deliverAmount").value = 1;
   const st = deliveryState(p);
   const amount = 1;
@@ -1366,7 +1368,9 @@ async function beginDelivery() {
     if (!Number.isFinite(geo.lat) || !Number.isFinite(geo.lng)) throw new Error("invalid-position");
     if (state.currentPersonId !== p.id) return;
     await actualDelivery(geo, amount);
+    state.deliveryInProgress = false;
   } catch (err) {
+    state.deliveryInProgress = false;
     const msg = err?.code === 1 ? "تم رفض إذن الموقع. فعّل الموقع للمتصفح ثم أعد المحاولة، أو احفظ التسليم بدون موقع." :
       err?.code === 3 ? "استغرق تحديد الموقع وقتًا طويلًا. جرّب في مكان مكشوف أو أعد المحاولة." :
       "تعذّر تحديد الموقع. تأكد من تفعيل GPS ثم أعد المحاولة، أو احفظ التسليم بدون موقع.";
