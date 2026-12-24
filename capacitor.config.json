@@ -1,0 +1,8 @@
+{
+  "appId": "com.rouedalkhir.iftar",
+  "appName": "إفطار صائم 15",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false
+  }
+}
