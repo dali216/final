@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d3b36">
+  <meta name="description" content="تطبيق جمعية رواد الخير لتسجيل المستفيدين وتوزيع وجبات إفطار صائم مع العمل دون اتصال وتحديد مواقع التسليم.">
+  <title>إفطار صائم 15 | رواد الخير</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./vendor/supabase.js"></script>
+  <script defer src="./vendor/html5-qrcode.min.js"></script>
+  <script defer src="./vendor/qrcode.min.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <svg class="svg-sprite" aria-hidden="true">
+    <symbol id="i-user-plus" viewBox="0 0 24 24"><path d="M15 20v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><path d="M19 8v6M16 11h6"/></symbol>
+    <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M7 12h10"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+    <symbol id="i-sync" viewBox="0 0 24 24"><path d="M20 7h-5V2"/><path d="M20 7a8.5 8.5 0 0 0-14.6-3.3L3 6"/><path d="M4 17h5v5"/><path d="M4 17a8.5 8.5 0 0 0 14.6 3.3L21 18"/></symbol>
+    <symbol id="i-cloud-check" viewBox="0 0 24 24"><path d="M17.5 19H7a5 5 0 0 1-.8-9.94A6.5 6.5 0 0 1 18.9 9.2 5 5 0 0 1 17.5 19Z"/><path d="m9 14 2 2 4-4"/></symbol>
+    <symbol id="i-cloud-off" viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M8.6 5.6A6.5 6.5 0 0 1 18.9 9.2 5 5 0 0 1 17.5 19H7a5 5 0 0 1-2.3-9.43"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 2.4 17.5A2 2 0 0 0 4.1 20h15.8a2 2 0 0 0 1.7-2.5L13.7 3.9a2 2 0 0 0-3.4 0Z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 7h3l1.5-2h7L17 7h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-bowl" viewBox="0 0 24 24"><path d="M3 12h18a9 9 0 0 1-18 0ZM12 8c0-2 2-2.5 2-4.5M8 8c0-1.5 1-2 1-3.5M16 8c0-1.5 1-2 1-3.5"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01M2 9a15 15 0 0 1 20 0"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.3-9.2A5.4 5.4 0 0 1 12 6.4a5.4 5.4 0 0 1 9.3 4.9C19.5 15.9 12 20.5 12 20.5Z"/></symbol>
+    <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M5 3h14v18l-2.3-1.6L14.4 21 12 19.4 9.6 21l-2.3-1.6L5 21Z"/><path d="M9 8h6M9 12h6M9 16h3"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 8.3-8.3M16 7l3 3M13 10l2.5 2.5"/></symbol>
+  </svg>
+
+  <div id="offlineBar" class="offline-bar" hidden>
+    <svg><use href="#i-cloud-off"/></svg>
+    <span>أنت دون اتصال الآن. لا تقلق — كل عملية تُحفظ على هذا الجهاز وتتزامن تلقائيًا عند عودة الإنترنت.</span>
+  </div>
+
+  <!-- Login -->
+  <main id="loginScreen" class="login-shell">
+    <section class="login-visual" aria-label="عن التطبيق">
+      <div class="visual-glow"></div>
+      <div class="visual-brand">
+        <span class="brand-mark brand-mark--light">RK</span>
+        <div><b>جمعية رواد الخير</b><small>إفطار صائم 15</small></div>
+      </div>
+      <div class="visual-copy">
+        <span class="eyebrow eyebrow--gold">التوزيع الميداني</span>
+        <h1>وجبة دافئة،<br>ومتابعة دقيقة.</h1>
+        <p>سجّل المستفيدين، وزّع الوجبات، وثبّت موقع كل تسليم — حتى لو انقطع الإنترنت في الميدان.</p>
+      </div>
+      <ul class="feature-list">
+        <li><span><svg><use href="#i-cloud-off"/></svg></span><div><b>يعمل دون اتصال</b><small>الحفظ الفوري على الجهاز ثم مزامنة تلقائية</small></div></li>
+        <li><span><svg><use href="#i-pin"/></svg></span><div><b>نقطة موقع لكل تسليم</b><small>إحداثيات دقيقة وتاريخ ووقت لكل وجبة تُسلَّم</small></div></li>
+        <li><span><svg><use href="#i-shield"/></svg></span><div><b>بيانات محمية</b><small>دخول مصرّح به للفريق فقط وفق صلاحيات الجمعية</small></div></li>
+      </ul>
+      <div class="visual-pattern" aria-hidden="true"></div>
+    </section>
+
+    <section class="login-card">
+      <div class="login-card-inner">
+        <span class="mobile-logo"><span class="brand-mark">RK</span></span>
+        <span class="eyebrow">لوحة الفريق</span>
+        <h2 id="authHeading">تسجيل الدخول</h2>
+        <p class="login-lead" id="authLead">ادخل بحسابك المصرّح به في جمعية رواد الخير.</p>
+        <form id="loginForm" novalidate>
+          <div class="field">
+            <label for="email">البريد الإلكتروني</label>
+            <div class="input-wrap"><input id="email" type="email" placeholder="name@example.com" required autocomplete="username" dir="ltr"></div>
+          </div>
+          <div class="field">
+            <label for="password">كلمة المرور</label>
+            <div class="input-wrap"><input id="password" type="password" placeholder="••••••••" required autocomplete="current-password" dir="ltr"></div>
+          </div>
+          <button id="loginBtn" class="btn btn-primary btn-lg btn-block" type="submit"><span>دخول إلى النظام</span></button>
+        </form>
+        <form id="signupForm" hidden novalidate>
+          <div class="field">
+            <label for="suName">الاسم واللقب</label>
+            <div class="input-wrap"><input id="suName" type="text" maxlength="120" placeholder="مثال: سلمى العبيدي" required autocomplete="name"></div>
+          </div>
+          <div class="field">
+            <label for="suEmail">البريد الإلكتروني</label>
+            <div class="input-wrap"><input id="suEmail" type="email" placeholder="name@example.com" required autocomplete="email" dir="ltr"></div>
+          </div>
+          <div class="field">
+            <label for="suPassword">كلمة المرور <small>8 أحرف على الأقل</small></label>
+            <div class="input-wrap"><input id="suPassword" type="password" placeholder="••••••••" required autocomplete="new-password" dir="ltr"></div>
+          </div>
+          <div class="field">
+            <label for="suPassword2">تأكيد كلمة المرور</label>
+            <div class="input-wrap"><input id="suPassword2" type="password" placeholder="••••••••" required autocomplete="new-password" dir="ltr"></div>
+          </div>
+          <button id="signupBtn" class="btn btn-primary btn-lg btn-block" type="submit"><span>إرسال طلب إنشاء حساب</span></button>
+          <p class="signup-note">ينشأ الحساب أولًا «بانتظار التفعيل»، ولا يرى أي بيانات للجمعية حتى يوافق عليه مسؤول من شاشة «الفريق».</p>
+        </form>
+        <div id="authSwitch" class="auth-switch">
+          <span id="authSwitchText">ما عندكش حساب في فريق التوزيع؟</span>
+          <button id="authSwitchBtn" class="link-btn" type="button">إنشاء حساب متطوّع</button>
+        </div>
+        <div id="loginMsg" class="message" role="alert"></div>
+        <div id="cachedLoginNote" class="login-note" hidden>
+          <svg><use href="#i-cloud-off"/></svg>
+          <span>لا يوجد اتصال. يمكنك الدخول إذا سبق لك تسجيل الدخول على هذا الجهاز.</span>
+        </div>
+        <div id="demoBox" class="demo-box" hidden>
+          <div class="demo-box-head"><span class="tag tag-amber">للمعاينة فقط</span><b>تجربة التطبيق ببيانات محلية</b></div>
+          <p>ابدأ نسخة تجريبية محفوظة على هذا الجهاز فقط، بدون اتصال بخادم الجمعية.</p>
+          <button id="demoBtn" class="btn btn-soft btn-block" type="button">فتح النسخة التجريبية</button>
+        </div>
+        <p class="login-foot">بتسجيل الدخول أنت توافق على استخدام بياناتك لأغراض متابعة التوزيع فقط.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- App shell -->
+  <div id="appShell" class="app-shell" hidden>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand-block">
+          <span class="brand-mark">RK</span>
+          <div class="brand-text"><h1>إفطار صائم 15</h1><p>جمعية رواد الخير · التوزيع الميداني</p></div>
+        </div>
+        <div class="topbar-actions">
+          <div id="connectionPill" class="status-pill status-pill--ok"><i></i><span id="connectionText">متصل</span></div>
+          <div id="syncPill" class="status-pill" role="button" tabindex="0"><svg><use href="#i-sync"/></svg><span id="syncText">كل البيانات محفوظة</span></div>
+          <button id="refreshBtn" class="icon-btn" type="button" title="تحديث ومزامنة" aria-label="تحديث ومزامنة"><svg><use href="#i-refresh"/></svg></button>
+          <button id="logoutBtn" class="icon-btn icon-btn--danger" type="button" title="تسجيل الخروج" aria-label="تسجيل الخروج"><svg><use href="#i-logout"/></svg></button>
+        </div>
+      </div>
+      <div class="user-line"><span id="userLine">—</span><span class="dot">·</span><span id="lastSyncLine">لم تتم مزامنة بعد</span></div>
+    </header>
+
+    <div id="demoBanner" class="demo-banner" hidden>
+      <div><span class="tag tag-amber">نسخة تجريبية</span><span>هذه بيانات محلية للاختبار فقط ولا تُرسل إلى خادم الجمعية.</span></div>
+      <button id="exitDemoBtn" class="btn btn-ghost btn-sm" type="button">إنهاء التجربة</button>
+    </div>
+
+    <nav class="tabs" aria-label="أقسام التطبيق">
+      <div class="tabs-inner">
+        <button class="tab is-active" type="button" data-tab="home"><svg><use href="#i-bowl"/></svg><span>الرئيسية</span></button>
+        <button class="tab" type="button" data-tab="people"><svg><use href="#i-users"/></svg><span>المستفيدون</span><b id="peopleTabCount" class="tab-count">0</b></button>
+        <button class="tab" type="button" data-tab="checkpoints"><svg><use href="#i-pin"/></svg><span>نقاط الاستلام</span><b id="cpTabCount" class="tab-count">0</b></button>
+        <button class="tab" type="button" data-tab="donations"><svg><use href="#i-heart"/></svg><span>التبرعات</span><b id="donationsTabCount" class="tab-count">0</b></button>
+      </div>
+    </nav>
+
+    <main id="main" class="page">
+      <!-- Home -->
+      <section id="homeView" class="view">
+        <div id="homeDashboard">
+          <section class="hero-card">
+            <div class="hero-copy">
+              <span class="eyebrow eyebrow--gold" id="heroDate">اليوم</span>
+              <h2>مرحبًا بك في فريق التوزيع</h2>
+              <p>سجّل مستفيدًا جديدًا أو ابدأ مسح البطاقات. كل عملية تُحفظ فورًا على جهازك.</p>
+              <div class="hero-actions">
+                <button id="openRegister" class="btn btn-gold" type="button"><svg><use href="#i-user-plus"/></svg><span>تسجيل مستفيد</span></button>
+                <button id="openDistribution" class="btn btn-light" type="button"><svg><use href="#i-scan"/></svg><span>بدء التوزيع</span></button>
+              </div>
+            </div>
+            <div class="hero-progress" aria-label="نسبة توزيع الوجبات">
+              <div class="progress-ring" id="heroRing" style="--p:0">
+                <div><b id="heroPct">0%</b><small>من الوجبات</small></div>
+              </div>
+              <p><b id="heroDelivered">0</b> وجبة سُلّمت من أصل <b id="heroAllocated">0</b></p>
+            </div>
+            <div class="hero-orbit" aria-hidden="true"></div>
+          </section>
+
+          <section class="stats-grid" aria-label="الإحصائيات">
+            <article class="stat-card stat-card--people"><span class="stat-icon"><svg><use href="#i-users"/></svg></span><div><small>المستفيدون</small><strong id="sPeople">0</strong><em>بطاقة مسجّلة</em></div></article>
+            <article class="stat-card stat-card--alloc"><span class="stat-icon"><svg><use href="#i-bowl"/></svg></span><div><small>الوجبات المخصصة</small><strong id="sAllocated">0</strong><em>إجمالي الاستحقاق</em></div></article>
+            <article class="stat-card stat-card--done"><span class="stat-icon"><svg><use href="#i-check"/></svg></span><div><small>الوجبات المسلّمة</small><strong id="sDelivered">0</strong><em>مع نقطة موقع</em></div></article>
+            <article class="stat-card stat-card--left"><span class="stat-icon"><svg><use href="#i-clock"/></svg></span><div><small>الوجبات المتبقية</small><strong id="sRemaining">0</strong><em>جاهزة للتوزيع</em></div></article>
+          </section>
+
+          <section id="syncPanel" class="sync-panel" hidden>
+            <div class="sync-head">
+              <div class="sync-head-icon"><svg><use href="#i-sync"/></svg></div>
+              <div><b id="syncTitle">عمليات بانتظار المزامنة</b><p id="syncSub">ستُرسل تلقائيًا عند توفر الاتصال.</p></div>
+              <button id="syncNowBtn" class="btn btn-primary btn-sm" type="button">مزامنة الآن</button>
+            </div>
+            <div id="syncList" class="sync-list"></div>
+          </section>
+
+          <div class="home-grid">
+            <section class="panel quick-panel">
+              <div class="panel-head"><div><span class="eyebrow">اختصارات</span><h3>ماذا تريد أن تفعل؟</h3></div></div>
+              <div class="quick-grid">
+                <button id="quickRegister" class="quick-card" type="button">
+                  <span class="quick-icon quick-icon--green"><svg><use href="#i-user-plus"/></svg></span>
+                  <span><b>تسجيل مستفيد جديد</b><small>بيانات المستفيد + QR فوري للطباعة</small></span>
+                  <svg class="quick-arrow"><use href="#i-back"/></svg>
+                </button>
+                <button id="quickDistribute" class="quick-card" type="button">
+                  <span class="quick-icon quick-icon--amber"><svg><use href="#i-scan"/></svg></span>
+                  <span><b>توزيع وجبة</b><small>امسح QR، أكّد الكمية، وثبّت الموقع</small></span>
+                  <svg class="quick-arrow"><use href="#i-back"/></svg>
+                </button>
+                <button id="quickTeam" class="quick-card" type="button" hidden>
+                  <span class="quick-icon quick-icon--blue"><svg><use href="#i-users"/></svg></span>
+                  <span><b>الفريق والصلاحيات</b><small>فعّل الحسابات الجديدة وحدّد المسؤولين والمتطوعين</small></span>
+                  <svg class="quick-arrow"><use href="#i-back"/></svg>
+                </button>
+                <button id="quickBackup" class="quick-card" type="button">
+                  <span class="quick-icon quick-icon--amber"><svg><use href="#i-download"/></svg></span>
+                  <span><b>نسخة احتياطية</b><small>تنزيل ملف JSON بكل ما هو محفوظ على هذا الجهاز</small></span>
+                  <svg class="quick-arrow"><use href="#i-back"/></svg>
+                </button>
+              </div>
+            </section>
+
+            <section class="panel recent-panel">
+              <div class="panel-head">
+                <div><span class="eyebrow">آخر العمليات</span><h3>نقاط استلام الوجبات</h3></div>
+                <button class="link-btn" type="button" data-goto="checkpoints">عرض الكل</button>
+              </div>
+              <div id="recentCheckpoints" class="checkpoint-list checkpoint-list--compact"></div>
+            </section>
+          </div>
+        </div>
+
+        <!-- Workspace: register or distribute -->
+        <section id="workspace" class="workspace" hidden>
+          <div class="workspace-head">
+            <button id="backHomeBtn" class="btn btn-ghost" type="button"><svg><use href="#i-back"/></svg><span>رجوع</span></button>
+            <div><span class="eyebrow" id="workspaceEyebrow">التسجيل</span><h2 id="workspaceTitle">تسجيل مستفيد جديد</h2></div>
+          </div>
+
+          <!-- Register -->
+          <div id="registerPanel" class="register-layout" hidden>
+            <section class="panel form-panel">
+              <div class="panel-head"><div><h3>معلومات المستفيد</h3><p>الاسم وعدد الوجبات إجباريان. يمكن إكمال الهاتف والمنطقة لاحقًا من السجل.</p></div></div>
+              <form id="registerForm" novalidate>
+                <div class="field">
+                  <label for="personName">الاسم واللقب <i>*</i></label>
+                  <input id="personName" maxlength="140" required placeholder="مثال: محمد بن علي" autocomplete="off">
+                </div>
+                <div class="form-row">
+                  <div class="field">
+                    <label for="personPhone">رقم الهاتف <small>اختياري</small></label>
+                    <input id="personPhone" type="tel" maxlength="30" placeholder="20 000 000" inputmode="tel" autocomplete="off">
+                  </div>
+                  <div class="field">
+                    <label for="personMeals">عدد الوجبات المخصصة <i>*</i></label>
+                    <div class="stepper">
+                      <button type="button" class="stepper-btn" data-step="-1" data-target="personMeals" aria-label="تقليل"><svg><use href="#i-minus"/></svg></button>
+                      <input id="personMeals" type="number" min="1" max="5000" value="1" required inputmode="numeric">
+                      <button type="button" class="stepper-btn" data-step="1" data-target="personMeals" aria-label="زيادة"><svg><use href="#i-plus"/></svg></button>
+                    </div>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="personZone">المنطقة / نقطة التوزيع <small>اختياري</small></label>
+                  <input id="personZone" maxlength="100" list="zoneSuggestions" placeholder="مثال: حي النور — نقطة المسجد" autocomplete="off">
+                  <datalist id="zoneSuggestions"></datalist>
+                </div>
+                <div id="registerMsg" class="message" role="status"></div>
+                <div class="form-actions">
+                  <button id="savePersonBtn" class="btn btn-primary btn-lg" type="submit"><svg><use href="#i-check"/></svg><span>حفظ المستفيد</span></button>
+                  <span class="offline-hint"><svg><use href="#i-cloud-off"/></svg> يُحفظ على الجهاز ويُزامن تلقائيًا</span>
+                </div>
+              </form>
+            </section>
+
+            <section class="panel qr-panel">
+              <div id="qrEmptyState" class="empty-state">
+                <span class="empty-icon"><svg><use href="#i-scan"/></svg></span>
+                <h3>بطاقة QR للمستفيد</h3>
+                <p>بعد الحفظ ستظهر بطاقة QR هنا، جاهزة للطباعة أو المسح عند استلام الوجبة.</p>
+                <ul class="mini-steps"><li><b>1</b> أدخل المعلومات</li><li><b>2</b> احفظ البطاقة</li><li><b>3</b> اطبعها وسلّمها للمستفيد</li></ul>
+              </div>
+              <div id="generatedQrCard" class="qr-card" hidden>
+                <div class="qr-card-top"><span class="brand-mark brand-mark--sm">RK</span><div><b>بطاقة مستفيد</b><small>إفطار صائم 15 · رواد الخير</small></div></div>
+                <div id="generatedQr" class="qr-image"></div>
+                <h3 id="generatedQrName"></h3>
+                <p id="generatedQrMeta" class="qr-meta"></p>
+                <div class="qr-code-row"><span>رقم البطاقة</span><code id="generatedQrCardNo">—</code></div>
+                <div class="qr-code-row"><span>كود QR</span><code id="generatedQrCode" dir="ltr">—</code></div>
+                <div id="qrSyncState" class="qr-sync"></div>
+                <button id="printQrBtn" class="btn btn-primary btn-block" type="button"><svg><use href="#i-print"/></svg><span>طباعة البطاقة</span></button>
+                <button id="newAfterRegisterBtn" class="btn btn-ghost btn-block" type="button">تسجيل مستفيد آخر</button>
+              </div>
+            </section>
+          </div>
+
+          <!-- Distribution -->
+          <div id="distributionPanel" class="scan-layout" hidden>
+            <section class="panel scanner-panel">
+              <div class="panel-head">
+                <div><h3>امسح بطاقة المستفيد</h3><p>وجّه الكاميرا نحو رمز QR الموجود على البطاقة.</p></div>
+                <span id="cameraBadge" class="tag tag--muted">الكاميرا متوقفة</span>
+              </div>
+              <div class="reader-shell">
+                <div id="reader"></div>
+                <div id="readerPlaceholder" class="reader-placeholder">
+                  <span><svg><use href="#i-scan"/></svg></span>
+                  <b>الكاميرا غير مفعّلة</b>
+                  <p>اضغط «تشغيل الكاميرا» ثم اسمح للمتصفح باستخدامها.</p>
+                </div>
+                <div class="scan-frame" aria-hidden="true"><i></i></div>
+              </div>
+              <div class="scanner-actions">
+                <button id="startBtn" class="btn btn-primary" type="button"><svg><use href="#i-camera"/></svg><span>تشغيل الكاميرا</span></button>
+                <button id="stopBtn" class="btn btn-ghost" type="button" disabled><svg><use href="#i-stop"/></svg><span>إيقاف</span></button>
+              </div>
+              <form id="manualScanForm" class="manual-scan" autocomplete="off">
+                <label for="manualScanInput">أو أدخل كود QR يدويًا (إن تعذّرت الكاميرا)</label>
+                <div class="manual-scan-row">
+                  <input id="manualScanInput" type="text" dir="ltr" inputmode="text" maxlength="80" placeholder="RK-001-XXXXXX" spellcheck="false" autocapitalize="characters">
+                  <button id="manualScanBtn" class="btn btn-soft" type="submit"><svg><use href="#i-search"/></svg><span>بحث</span></button>
+                </div>
+              </form>
+              <div id="scanMsg" class="message" role="status"></div>
+              <div class="tip-box"><svg><use href="#i-shield"/></svg><p>التسليم مسموح مرة واحدة كل 12 ساعة لكل مستفيد. القاعدة تُطبَّق على الجهاز وعلى الخادم.</p></div>
+            </section>
+
+            <section class="panel person-panel">
+              <div id="personEmpty" class="empty-state">
+                <span class="empty-icon"><svg><use href="#i-bowl"/></svg></span>
+                <h3>بانتظار مسح البطاقة</h3>
+                <p>عند مسح QR ستظهر هنا بيانات المستفيد، الكمية المتبقية، وزر تأكيد التسليم مع نقطة الموقع.</p>
+                <ol class="how-list"><li><span>1</span> امسح رمز QR</li><li><span>2</span> تحقق من الاسم والكمية</li><li><span>3</span> أكّد التسليم وموقعك</li></ol>
+              </div>
+
+              <div id="personPanel" hidden>
+                <div id="deliveryStatus" class="alert"></div>
+                <div class="person-head">
+                  <span class="avatar" id="personAvatar">؟</span>
+                  <div><h3 id="personDisplayName">—</h3><p id="personContact">—</p></div>
+                  <span id="personLocalTag" class="tag" hidden></span>
+                </div>
+                <div class="person-metrics">
+                  <div><small>المخصص</small><b id="pmAllocated">0</b></div>
+                  <div><small>المسلّم</small><b id="pmDelivered">0</b></div>
+                  <div class="metric-remaining"><small>المتبقي</small><b id="pmRemaining">0</b></div>
+                </div>
+                <div class="field">
+                  <label for="deliverAmount">عدد الوجبات في هذه العملية</label>
+                  <div class="stepper stepper--wide">
+                    <button type="button" class="stepper-btn" data-step="-1" data-target="deliverAmount" aria-label="تقليل"><svg><use href="#i-minus"/></svg></button>
+                    <input id="deliverAmount" type="number" min="1" value="1" inputmode="numeric">
+                    <button type="button" class="stepper-btn" data-step="1" data-target="deliverAmount" aria-label="زيادة"><svg><use href="#i-plus"/></svg></button>
+                  </div>
+                </div>
+                <div id="geoBox" class="geo-box">
+                  <span class="geo-icon"><svg><use href="#i-pin"/></svg></span>
+                  <div><b>نقطة موقع التسليم</b><p>سيتم حفظ موقعك الحالي مع عملية التسليم. فعّل GPS للحصول على أدق نتيجة.</p></div>
+                </div>
+                <button id="deliverBtn" class="btn btn-primary btn-lg btn-block" type="button"><svg><use href="#i-pin"/></svg><span>تأكيد التسليم وتسجيل الموقع</span></button>
+                <div class="geo-fallback" id="geoFallback" hidden>
+                  <p>تعذّر تحديد الموقع. أعد المحاولة، أو احفظ التسليم بدون إحداثيات.</p>
+                  <div><button id="retryGeoBtn" class="btn btn-primary btn-sm" type="button">إعادة المحاولة</button><button id="skipGeoBtn" class="btn btn-ghost btn-sm" type="button">حفظ بدون موقع</button></div>
+                </div>
+                <div id="deliverMsg" class="message" role="status"></div>
+                <button id="hidePersonBtn" class="btn btn-ghost btn-block" type="button">إغلاق البطاقة والعودة للمسح</button>
+              </div>
+            </section>
+          </div>
+        </section>
+      </section>
+
+      <!-- People -->
+      <section id="peopleView" class="view" hidden>
+        <div class="view-head">
+          <div><span class="eyebrow">السجل</span><h2>المستفيدون</h2><p>كل من سُجّل على هذا الجهاز أو ظهر في بيانات الجمعية.</p></div>
+          <div class="search-box"><svg><use href="#i-search"/></svg><input id="searchInput" type="search" placeholder="ابحث بالاسم، الهاتف، المنطقة أو كود QR" aria-label="بحث في المستفيدين"></div>
+        </div>
+        <div class="filter-row" id="peopleFilters">
+          <button class="chip is-active" type="button" data-people-filter="all">الكل <b id="pfAll">0</b></button>
+          <button class="chip" type="button" data-people-filter="waiting">بانتظار الاستلام <b id="pfWaiting">0</b></button>
+          <button class="chip" type="button" data-people-filter="partial">تسليم جزئي <b id="pfPartial">0</b></button>
+          <button class="chip" type="button" data-people-filter="done">مكتمل <b id="pfDone">0</b></button>
+          <button class="chip" type="button" data-people-filter="pending">بانتظار المزامنة <b id="pfPending">0</b></button>
+        </div>
+        <section class="panel table-panel">
+          <div class="table-wrap">
+            <table class="people-table">
+              <thead><tr><th>المستفيد</th><th>الهاتف</th><th>المنطقة</th><th>الوجبات</th><th>الحالة</th><th>QR</th></tr></thead>
+              <tbody id="peopleTable"></tbody>
+            </table>
+          </div>
+          <div id="peopleCards" class="people-cards"></div>
+          <div id="peopleEmpty" class="empty-state" hidden><span class="empty-icon"><svg><use href="#i-users"/></svg></span><h3>لا توجد نتائج</h3><p>جرّب كلمة بحث أخرى أو سجّل مستفيدًا جديدًا.</p></div>
+        </section>
+      </section>
+
+      <!-- Checkpoints -->
+      <section id="checkpointsView" class="view" hidden>
+        <div class="view-head">
+          <div><span class="eyebrow">التتبّع الميداني</span><h2>نقاط استلام الوجبات</h2><p>لكل وجبة تُسلَّم نقطة موقع: الاسم، الكمية، الوقت، الإحداثيات، وحالة المزامنة.</p></div>
+          <button id="exportCpBtn" class="btn btn-soft" type="button">تصدير CSV</button>
+        </div>
+        <div class="cp-summary">
+          <div class="cp-summary-card"><span class="stat-icon"><svg><use href="#i-pin"/></svg></span><div><small>كل النقاط</small><b id="cpTotal">0</b></div></div>
+          <div class="cp-summary-card"><span class="stat-icon"><svg><use href="#i-check"/></svg></span><div><small>مُزامنة</small><b id="cpSynced">0</b></div></div>
+          <div class="cp-summary-card cp-summary-card--amber"><span class="stat-icon"><svg><use href="#i-clock"/></svg></span><div><small>بانتظار المزامنة</small><b id="cpPending">0</b></div></div>
+        </div>
+        <div class="filter-row" id="cpFilters">
+          <button class="chip is-active" type="button" data-cp-filter="all">الكل</button>
+          <button class="chip" type="button" data-cp-filter="synced">مُزامنة</button>
+          <button class="chip" type="button" data-cp-filter="pending">قيد الانتظار</button>
+          <button class="chip" type="button" data-cp-filter="failed">تحتاج مراجعة</button>
+        </div>
+        <div id="checkpointList" class="checkpoint-list"></div>
+        <div id="cpEmpty" class="panel empty-state" hidden><span class="empty-icon"><svg><use href="#i-pin"/></svg></span><h3>لا توجد نقاط بعد</h3><p>عند تأكيد أول عملية تسليم ستظهر نقطة الموقع هنا فورًا، حتى قبل المزامنة.</p></div>
+      </section>
+
+      <!-- Donations -->
+      <section id="donationsView" class="view" hidden>
+        <div class="view-head">
+          <div><span class="eyebrow">التبرعات</span><h2>تبرعات المتبرعين</h2><p>سجّل تبرع المتبرع، صوّر ما تم استلامه، وأصدر وصلًا رسميًا باسم الجمعية.</p></div>
+          <button id="orgInfoBtn" class="btn btn-soft" type="button"><svg><use href="#i-menu"/></svg><span>معلومات الجمعية</span></button>
+        </div>
+        <div class="cp-summary">
+          <div class="cp-summary-card"><span class="stat-icon"><svg><use href="#i-heart"/></svg></span><div><small>عدد التبرعات</small><b id="dnTotal">0</b></div></div>
+          <div class="cp-summary-card"><span class="stat-icon"><svg><use href="#i-receipt"/></svg></span><div><small>إجمالي التبرعات النقدية (د.ت)</small><b id="dnCash">0</b></div></div>
+          <div class="cp-summary-card cp-summary-card--amber"><span class="stat-icon"><svg><use href="#i-bowl"/></svg></span><div><small>تبرعات عينية</small><b id="dnInkind">0</b></div></div>
+        </div>
+        <div class="dn-toolbar">
+          <button id="newDonationBtn" class="btn btn-primary btn-lg" type="button"><svg><use href="#i-plus"/></svg><span>تسجيل تبرع وإصدار وصل</span></button>
+        </div>
+
+        <section id="donationFormPanel" class="panel dn-form-panel" hidden>
+          <div class="panel-head">
+            <div><h3>وصل استلام تبرع جديد</h3><p>املأ البيانات ثم احفظ — يصدر الوصل فورًا ويُحفظ على الجهاز حتى بدون إنترنت.</p></div>
+            <button id="cancelDonationTop" class="icon-btn" type="button" title="إغلاق" aria-label="إغلاق النموذج"><svg><use href="#i-close"/></svg></button>
+          </div>
+          <form id="donationForm" class="dn-form" autocomplete="off" novalidate>
+            <div class="dn-grid">
+              <div class="field">
+                <label for="dnName">اسم المتبرع <i>*</i></label>
+                <input id="dnName" type="text" maxlength="120" placeholder="مثال: محمد بن علي">
+              </div>
+              <div class="field">
+                <label for="dnPhone">رقم الهاتف <small>اختياري</small></label>
+                <input id="dnPhone" type="tel" maxlength="24" dir="ltr" placeholder="20 000 000">
+              </div>
+              <div class="field">
+                <label for="dnType">نوع التبرع <i>*</i></label>
+                <select id="dnType">
+                  <option value="cash">تبرع نقدي</option>
+                  <option value="food">مواد غذائية</option>
+                  <option value="clothes">ملابس</option>
+                  <option value="supplies">مستلزمات وأدوية</option>
+                  <option value="other">تبرع آخر</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="dnAmount" id="dnAmountLabel">المبلغ المستلم (د.ت) <i>*</i></label>
+                <input id="dnAmount" type="number" min="0" step="0.001" inputmode="decimal" placeholder="0.000">
+              </div>
+            </div>
+            <div class="field">
+              <label for="dnDesc" id="dnDescLabel">وصف التبرع / ملاحظات <small id="dnDescHint">اختياري</small></label>
+              <textarea id="dnDesc" rows="3" maxlength="600" placeholder="مثال: 20 كغ أرز، 10 لتر زيت…"></textarea>
+            </div>
+            <div class="field">
+              <label>صورة ما تم استلامه <small>اختيارية — تُطبع داخل الوصل</small></label>
+              <div class="dn-photo-row">
+                <input id="dnPhoto" type="file" accept="image/*" capture="environment" hidden>
+                <button id="dnPhotoBtn" class="btn btn-soft" type="button"><svg><use href="#i-camera"/></svg><span>التقاط صورة</span></button>
+                <span id="dnPhotoHint" class="dn-photo-hint">صوّر المواد أو المنتوج المستلَم (تُضغط الصورة تلقائيًا).</span>
+              </div>
+              <div id="dnPhotoPreview" class="dn-photo-preview" hidden>
+                <img id="dnPhotoImg" alt="صورة التبرع">
+                <button id="dnPhotoRemove" class="btn btn-ghost btn-sm" type="button"><svg><use href="#i-trash"/></svg><span>حذف الصورة</span></button>
+              </div>
+            </div>
+            <div id="donationMsg" class="message" role="status"></div>
+            <div class="dn-form-actions">
+              <button id="saveDonationBtn" class="btn btn-primary btn-lg" type="submit"><svg><use href="#i-receipt"/></svg><span>حفظ وإصدار الوصل</span></button>
+              <button id="cancelDonationBtn" class="btn btn-ghost" type="button">إلغاء</button>
+            </div>
+          </form>
+        </section>
+
+        <div id="donationList" class="checkpoint-list dn-list"></div>
+        <div id="donationsEmpty" class="panel empty-state" hidden><span class="empty-icon"><svg><use href="#i-heart"/></svg></span><h3>لا توجد تبرعات بعد</h3><p>عند تسجيل أول تبرع سيظهر هنا مع زر لإعادة طباعة وصله في أي وقت.</p></div>
+      </section>
+    </main>
+
+    <footer class="app-footer">جمعية رواد الخير · إفطار صائم 15 <span>·</span> يعمل دون اتصال</footer>
+  </div>
+
+  <!-- Donation receipt modal (on-screen + printable) -->
+  <div id="receiptModal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="receiptModalTitle">
+    <div class="modal-backdrop" data-close-receipt></div>
+    <div class="modal-card receipt-dialog" role="document">
+      <div class="modal-bar">
+        <b id="receiptModalTitle">وصل استلام تبرع</b>
+        <button class="icon-btn" type="button" aria-label="إغلاق الوصل" data-close-receipt><svg><use href="#i-close"/></svg></button>
+      </div>
+      <div class="receipt-scroll"><div id="receiptSheet" class="receipt-sheet"></div></div>
+      <div id="receiptMsg" class="message" role="status"></div>
+      <div class="modal-actions">
+        <button id="printReceiptBtn" class="btn btn-primary btn-lg" type="button"><svg><use href="#i-print"/></svg><span>طباعة الوصل / PDF</span></button>
+        <button id="shareReceiptBtn" class="btn btn-soft" type="button"><svg><use href="#i-share"/></svg><span>مشاركة الوصل</span></button>
+        <button id="newDonationFromReceipt" class="btn btn-soft" type="button"><svg><use href="#i-plus"/></svg><span>تبرع آخر</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Association details used on receipts -->
+  <div id="orgModal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="orgModalTitle">
+    <div class="modal-backdrop" data-close-org></div>
+    <div class="modal-card org-dialog" role="document">
+      <div class="modal-bar">
+        <b id="orgModalTitle">معلومات الجمعية على الوصل</b>
+        <button class="icon-btn" type="button" aria-label="إغلاق" data-close-org><svg><use href="#i-close"/></svg></button>
+      </div>
+      <form id="orgForm" autocomplete="off" novalidate>
+        <div class="org-scroll">
+          <p class="dn-org-hint">تظهر هذه المعلومات في أعلى وأسفل كل وصل تبرع. املأها مرة واحدة وتُحفظ على هذا الجهاز.</p>
+          <div class="field"><label for="orgName">اسم الجمعية <i>*</i></label><input id="orgName" type="text" maxlength="120"></div>
+          <div class="field"><label for="orgTagline">الشعار / النشاط <small>يظهر تحت الاسم</small></label><input id="orgTagline" type="text" maxlength="120"></div>
+          <div class="field"><label for="orgAddress">العنوان</label><input id="orgAddress" type="text" maxlength="160" placeholder="المدينة، الشارع، مقر الجمعية"></div>
+          <div class="dn-grid">
+            <div class="field"><label for="orgPhone">الهاتف</label><input id="orgPhone" type="tel" maxlength="40" dir="ltr" placeholder="00 000 000"></div>
+            <div class="field"><label for="orgEmail">البريد الإلكتروني</label><input id="orgEmail" type="email" maxlength="120" dir="ltr" placeholder="contact@example.org"></div>
+          </div>
+          <div class="field"><label for="orgReg">رقم التسجيل / المعرف الجبائي <small>اختياري</small></label><input id="orgReg" type="text" maxlength="80" placeholder="مثال: 0123456/A/M/000"></div>
+          <div class="field"><label for="orgNote">عبارة أسفل الوصل <small>اختيارية</small></label><input id="orgNote" type="text" maxlength="160"></div>
+        </div>
+        <div id="orgMsg" class="message" role="status"></div>
+        <div class="modal-actions">
+          <button id="saveOrgBtn" class="btn btn-primary" type="submit"><svg><use href="#i-check"/></svg><span>حفظ المعلومات</span></button>
+          <button id="cancelOrgBtn" class="btn btn-ghost" type="button">إلغاء</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Team management (admins only) -->
+  <div id="teamModal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="teamModalTitle">
+    <div class="modal-backdrop" data-close-team></div>
+    <div class="modal-card team-dialog" role="document">
+      <div class="modal-bar">
+        <b id="teamModalTitle">الفريق والصلاحيات</b>
+        <button class="icon-btn" type="button" aria-label="إغلاق" data-close-team><svg><use href="#i-close"/></svg></button>
+      </div>
+      <div class="team-scroll">
+        <p class="dn-org-hint">الحسابات الجديدة تظهر هنا «بانتظار التفعيل». فعّلها ليتمكّن المتطوّع من الدخول، أو أوقف أي حساب لم يعد مع الفريق. تحتاج اتصالًا بالإنترنت لإدارة الفريق.</p>
+        <div id="teamList" class="team-list"></div>
+      </div>
+      <div id="teamMsg" class="message" role="status"></div>
+      <div class="modal-actions">
+        <button id="teamRefreshBtn" class="btn btn-soft" type="button"><svg><use href="#i-refresh"/></svg><span>تحديث القائمة</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <div id="scanFeedback" class="scan-feedback" aria-live="polite">
+    <div class="scan-feedback-ring"><span id="scanFeedbackIcon">⌗</span></div>
+    <b id="scanFeedbackTitle">جاري قراءة الرمز</b>
+    <small id="scanFeedbackSub">ثبّت الكاميرا على رمز QR</small>
+  </div>
+</body>
+</html>

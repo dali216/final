@@ -1,0 +1,26 @@
+{
+  "id": "./",
+  "name": "جمعية رواد الخير - إفطار صائم 15",
+  "short_name": "إفطار صائم",
+  "description": "تطبيق جمعية رواد الخير لتسجيل المستفيدين وتوزيع وجبات إفطار صائم مع العمل دون اتصال وتحديد مواقع التسليم.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f4f2ea",
+  "theme_color": "#0d3b36",
+  "lang": "ar-TN",
+  "dir": "rtl",
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "./icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "categories": ["utilities", "productivity"],
+  "shortcuts": [
+    { "name": "تسجيل مستفيد", "url": "./?action=register", "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "توزيع وجبة", "url": "./?action=distribute", "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "تسجيل تبرع", "url": "./?action=donations", "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

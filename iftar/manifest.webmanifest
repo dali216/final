@@ -1,0 +1,23 @@
+{
+  "id": "/iftar/",
+  "name": "جمعية رواد الخير - إفطار صائم 15",
+  "short_name": "إفطار صائم",
+  "description": "تطبيق جمعية رواد الخير لتنظيم تسجيل المنتفعين وتوزيع وجبات إفطار الصائمين.",
+  "start_url": "/iftar/",
+  "scope": "/iftar/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f3f6f2",
+  "theme_color": "#0b4b39",
+  "lang": "ar-TN",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "/iftar/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["utilities", "productivity"]
+}
