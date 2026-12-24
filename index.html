@@ -165,6 +165,7 @@
         <button class="tab" type="button" data-tab="people"><svg><use href="#i-users"/></svg><span>المستفيدون</span><b id="peopleTabCount" class="tab-count">0</b></button>
         <button class="tab" type="button" data-tab="checkpoints"><svg><use href="#i-pin"/></svg><span>نقاط الاستلام</span><b id="cpTabCount" class="tab-count">0</b></button>
         <button class="tab" type="button" data-tab="donations"><svg><use href="#i-heart"/></svg><span>التبرعات</span><b id="donationsTabCount" class="tab-count">0</b></button>
+        <button class="tab" type="button" data-tab="meals"><svg><use href="#i-bowl"/></svg><span>الوجبات</span></button>
       </div>
     </nav>
 
@@ -359,7 +360,7 @@
                   <div><small>المسلّم</small><b id="pmDelivered">0</b></div>
                   <div class="metric-remaining"><small>المتبقي</small><b id="pmRemaining">0</b></div>
                 </div>
-                <div class="field">
+                <div class="field" id="deliverAmountField" hidden>
                   <label for="deliverAmount">عدد الوجبات في هذه العملية</label>
                   <div class="stepper stepper--wide">
                     <button type="button" class="stepper-btn" data-step="-1" data-target="deliverAmount" aria-label="تقليل"><svg><use href="#i-minus"/></svg></button>
@@ -501,6 +502,29 @@
 
         <div id="donationList" class="checkpoint-list dn-list"></div>
         <div id="donationsEmpty" class="panel empty-state" hidden><span class="empty-icon"><svg><use href="#i-heart"/></svg></span><h3>لا توجد تبرعات بعد</h3><p>عند تسجيل أول تبرع سيظهر هنا مع زر لإعادة طباعة وصله في أي وقت.</p></div>
+      </section>
+
+      <!-- Daily meals -->
+      <section id="mealsView" class="view" hidden>
+        <div class="view-head">
+          <div><span class="eyebrow">إدارة التوزيع</span><h2>عدد الوجبات</h2><p>حدّد الكمية المتوفرة اليوم وتابع ما تم تسليمه مباشرة.</p></div>
+        </div>
+        <section class="panel" style="padding:22px">
+          <form id="dailyMealsForm" class="dn-form" autocomplete="off">
+            <div class="field">
+              <label for="dailyMealsTotal">إجمالي الوجبات المتوفرة اليوم</label>
+              <input id="dailyMealsTotal" type="number" min="0" max="100000" step="1" inputmode="numeric" placeholder="مثال: 700" required>
+            </div>
+            <button class="btn btn-primary btn-lg btn-block" type="submit"><svg><use href="#i-check"/></svg><span>حفظ عدد الوجبات</span></button>
+            <div id="dailyMealsMsg" class="message" role="status"></div>
+          </form>
+        </section>
+        <div class="cp-summary" style="margin-top:16px">
+          <div class="cp-summary-card"><span class="stat-icon"><svg><use href="#i-bowl"/></svg></span><div><small>المتوفر اليوم</small><b id="dailyMealsAvailable">0</b></div></div>
+          <div class="cp-summary-card"><span class="stat-icon"><svg><use href="#i-check"/></svg></span><div><small>تم تسليمه اليوم</small><b id="dailyMealsDelivered">0</b></div></div>
+          <div class="cp-summary-card cp-summary-card--amber"><span class="stat-icon"><svg><use href="#i-clock"/></svg></span><div><small>المتبقي اليوم</small><b id="dailyMealsRemaining">0</b></div></div>
+        </div>
+        <p class="muted" style="font-size:12px;margin-top:12px">كل مسح QR ناجح يسجّل وجبة واحدة تلقائيًا مع GPS، دون إدخال الكمية. إذا تعذّر GPS يمكنك حفظ التسليم دون موقع.</p>
       </section>
     </main>
 
