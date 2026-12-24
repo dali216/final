@@ -9,6 +9,7 @@ on:
       - 'styles.css'
       - 'manifest.webmanifest'
       - 'capacitor.config.ts'
+      - 'capacitor.config.json'
       - '.github/workflows/build-android.yml'
 
 permissions:
