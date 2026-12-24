@@ -1265,7 +1265,10 @@ async function handleScan(decoded) {
       await sleep(160);
       showScanFeedback("success", "تم التعرّف على المستفيد", person.full_name, 950);
       displayPerson(person);
-      setMsg("scanMsg", "تم العثور على المستفيد. راجع البيانات ثم أكّد التسليم.");
+      $("deliverAmount").value = 1;
+      setMsg("scanMsg", "تم التعرف على المستفيد. جاري تسجيل وجبة واحدة وتحديد الموقع تلقائيًا.");
+      await sleep(220);
+      if (state.currentPersonId === person.id) await beginDelivery();
     } else {
       await sleep(120);
       showScanFeedback("error", "رمز QR غير مسجّل", "سجّل المستفيد أولًا ثم أعد المسح.", 1800);
@@ -1350,8 +1353,9 @@ function setGeoBusy(busy) {
 async function beginDelivery() {
   const p = state.people.find((x) => x.id === state.currentPersonId);
   if (!p) return;
+  $("deliverAmount").value = 1;
   const st = deliveryState(p);
-  const amount = Number($("deliverAmount").value);
+  const amount = 1;
   if (!Number.isInteger(amount) || amount < 1 || amount > st.remaining) { setMsg("deliverMsg", `أدخل عددًا صحيحًا بين 1 و${st.remaining}.`, "err"); return; }
   if (st.cooldown) { setMsg("deliverMsg", "التسليم متوقف مؤقتًا بسبب قاعدة 12 ساعة.", "err"); return; }
   $("geoFallback").hidden = true; setMsg("deliverMsg", "");
@@ -1821,6 +1825,17 @@ function donationCard(d) {
   </article>`;
 }
 
+function renderDailyMeals() {
+  const total = Math.max(0, Number(state.meta.dailyMealsTotal) || 0);
+  const today = new Date().toDateString();
+  const delivered = state.checkpoints.filter((cp) => cp.kind === "meal_handover" && new Date(cp.recorded_at).toDateString() === today)
+    .reduce((sum, cp) => sum + (Number(cp.quantity) || 0), 0);
+  $("dailyMealsTotal").value = state.meta.dailyMealsTotal ?? "";
+  $("dailyMealsAvailable").textContent = nfmt(total);
+  $("dailyMealsDelivered").textContent = nfmt(delivered);
+  $("dailyMealsRemaining").textContent = nfmt(Math.max(0, total - delivered));
+}
+
 function renderDonations() {
   const all = state.donations;
   const cash = all.reduce((sum, d) => sum + (d.donation_type === "cash" && Number.isFinite(Number(d.amount)) ? Number(d.amount) : 0), 0);
@@ -2239,7 +2254,7 @@ function renderWorkspaceChrome() {
 
 function renderAll() {
   renderTopbar(); renderStats(); renderSyncPanel(); renderRecentCheckpoints();
-  renderPeople(); renderCheckpoints(); renderDatalist(); renderDonations(); renderWorkspaceChrome();
+  renderPeople(); renderCheckpoints(); renderDatalist(); renderDonations(); renderWorkspaceChrome(); renderDailyMeals();
   if (state.receiptId) renderReceiptSheet();
 }
 
@@ -2254,7 +2269,7 @@ function switchTab(tab, force = false) {
   if (tab !== "donations" && state.donationFormOpen) closeDonationForm();
   state.tab = tab;
   $$(".tab").forEach((b) => b.classList.toggle("is-active", b.dataset.tab === tab));
-  $("homeView").hidden = tab !== "home"; $("peopleView").hidden = tab !== "people"; $("checkpointsView").hidden = tab !== "checkpoints"; $("donationsView").hidden = tab !== "donations";
+  $("homeView").hidden = tab !== "home"; $("peopleView").hidden = tab !== "people"; $("checkpointsView").hidden = tab !== "checkpoints"; $("donationsView").hidden = tab !== "donations"; $("mealsView").hidden = tab !== "meals";
   if (force) window.scrollTo(0, 0);
 }
 
@@ -2342,6 +2357,14 @@ function bindEvents() {
     const p = state.people.find((x) => x.id === state.currentPersonId); if (!p) return;
     const st = deliveryState(p); const v = Number($("deliverAmount").value);
     if (v > st.remaining) $("deliverAmount").value = st.remaining;
+  });
+  $("dailyMealsForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const value = Number($("dailyMealsTotal").value);
+    if (!Number.isInteger(value) || value < 0 || value > 100000) { setMsg("dailyMealsMsg", "أدخل عددًا صحيحًا من 0 إلى 100000.", "err"); return; }
+    await saveMeta("dailyMealsTotal", value);
+    renderDailyMeals();
+    setMsg("dailyMealsMsg", "تم حفظ عدد الوجبات المتوفرة لهذا اليوم.", "ok");
   });
   $("exportCpBtn").addEventListener("click", exportCheckpointsCSV);
 
